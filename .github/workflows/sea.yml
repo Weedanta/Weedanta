@@ -31,6 +31,14 @@ jobs:
       - name: Draw
         run: node scripts/sea.mjs dist
 
+      - name: Draw the snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#FFC21A&color_dots=#161B3D,#24389E,#3F62F0,#8FA8FF,#EEF2FF
+            dist/snake-light.svg?color_snake=#E0217A&color_dots=#E3EAFF,#B0C2FF,#7F9BFF,#3557E8,#0A1258
+
       - name: Publish to the tide branch
         working-directory: dist
         run: |

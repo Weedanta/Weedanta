@@ -1,10 +1,12 @@
-// Draws the two live images in the README from real GitHub data:
+// Draws the live images in the README from real GitHub data:
 //   sea-{light,dark}.svg    a year of contributions as 53 waves, plus visitors' boats
 //   tide-{light,dark}.svg   contributions per month and languages
+//   streak-, rank- and trophies-{light,dark}.svg   the scores, see score.mjs
 //
 //   GITHUB_TOKEN=... node scripts/sea.mjs <out-dir> [--guests a:magenta,b:green]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SAILS, capHeight, dolphin, jukung, measure, mix, n, rng, smooth, svg, text } from './lib.mjs';
+import { rankCard, streakCard, streaks, trophyCard } from './score.mjs';
 
 const OWNER = process.env.GITHUB_REPOSITORY_OWNER ?? 'Weedanta';
 const REPO = 'Weedanta';
@@ -13,7 +15,11 @@ const MAX_GUESTS = 5;
 
 const QUERY = `query($owner:String!,$repo:String!){
   user(login:$owner){
-    contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}
+    createdAt
+    followers{totalCount}
+    repositoriesContributedTo(privacy:PUBLIC,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
+    contributionsCollection{totalCommitContributions restrictedContributionsCount contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}
+    allRepositories:repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER){totalCount nodes{stargazerCount}}
     repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){nodes{languages(first:20){edges{size node{name}}}}}
   }
   repository(owner:$owner,name:$repo){
@@ -21,15 +27,34 @@ const QUERY = `query($owner:String!,$repo:String!){
   }
 }`;
 
-async function load() {
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { authorization: `bearer ${TOKEN}`, 'content-type': 'application/json', 'user-agent': 'profile-sea' },
-    body: JSON.stringify({ query: QUERY, variables: { owner: OWNER, repo: REPO } }),
-  });
+const HEADERS = { authorization: `bearer ${TOKEN}`, 'content-type': 'application/json', 'user-agent': 'profile-sea' };
+
+async function graphql(query, variables) {
+  const res = await fetch('https://api.github.com/graphql', { method: 'POST', headers: HEADERS, body: JSON.stringify({ query, variables }) });
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(`GitHub API: ${res.status} ${JSON.stringify(json.errors ?? json)}`);
   return json.data;
+}
+
+async function count(kind, q) {
+  const res = await fetch(`https://api.github.com/search/${kind}?per_page=1&q=${encodeURIComponent(q)}`, { headers: HEADERS });
+  const json = await res.json();
+  if (!res.ok || json.incomplete_results) throw new Error(`GitHub search for "${q}": ${res.status} ${json.message ?? 'incomplete'}`);
+  return json.total_count;
+}
+
+async function load() {
+  const data = await graphql(QUERY, { owner: OWNER, repo: REPO });
+  // The calendar only covers a year at a time, so all-time figures need one request field per year.
+  const years = [];
+  for (let y = new Date(data.user.createdAt).getUTCFullYear(); y <= new Date().getUTCFullYear(); y++) years.push(y);
+  const [history, commits, prs, issues] = await Promise.all([
+    graphql(`query($owner:String!){user(login:$owner){${years.map((y) => `y${y}:contributionsCollection(from:"${y}-01-01T00:00:00Z",to:"${y}-12-31T23:59:59Z"){totalPullRequestReviewContributions contributionCalendar{weeks{contributionDays{date contributionCount}}}}`).join(' ')}}}`, { owner: OWNER }),
+    count('commits', `author:${OWNER} is:public`),
+    count('issues', `author:${OWNER} type:pr is:public`),
+    count('issues', `author:${OWNER} type:issue is:public`),
+  ]);
+  return { ...data, history: years.map((y) => history.user[`y${y}`]), public: { commits, prs, issues } };
 }
 
 // Issue titles are written by strangers. Only two things are ever taken from
@@ -211,8 +236,26 @@ function shape(data) {
   const bytes = [...sizes.values()].reduce((a, b) => a + b, 0);
   const languages = [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, size]) => ({ name, share: size / bytes }));
 
+  const { user } = data;
+  const today = days.at(-1).date;
+  const allDays = data.history.flatMap((y) => y.contributionCalendar.weeks.flatMap((w) => w.contributionDays)).filter((d) => d.date <= today);
+  const stats = {
+    ...data.public,
+    reviews: data.history.reduce((sum, y) => sum + y.totalPullRequestReviewContributions, 0),
+    stars: user.allRepositories.nodes.reduce((sum, r) => sum + r.stargazerCount, 0),
+    repos: user.allRepositories.totalCount,
+    followers: user.followers.totalCount,
+    contributedTo: user.repositoriesContributedTo.totalCount,
+    languages: sizes.size,
+    days: Math.floor((Date.now() - new Date(user.createdAt)) / 864e5),
+    // Same rule as the old trophy card: the past year, private work included.
+    yearCommits: user.contributionsCollection.totalCommitContributions + user.contributionsCollection.restrictedContributionsCount,
+  };
+
   const busy = days.reduce((a, b) => (b.contributionCount > a.contributionCount ? b : a));
   return {
+    stats, streak: streaks(allDays), since: user.createdAt.slice(0, 10),
+    allTime: allDays.reduce((sum, d) => sum + d.contributionCount, 0),
     weeks, months, languages, total: calendar.totalContributions,
     busiest: { date: busy.date, count: busy.contributionCount },
     guests: guestsFrom(data.repository.issues.nodes),
@@ -227,8 +270,13 @@ if (process.argv[1]?.endsWith('sea.mjs')) {
   for (const theme of Object.keys(THEMES)) {
     writeFileSync(`${out}/sea-${theme}.svg`, sea(theme, model));
     writeFileSync(`${out}/tide-${theme}.svg`, tide(theme, model));
+    writeFileSync(`${out}/streak-${theme}.svg`, streakCard(theme, THEMES[theme], model));
+    writeFileSync(`${out}/rank-${theme}.svg`, rankCard(theme, THEMES[theme], model.stats));
+    writeFileSync(`${out}/trophies-${theme}.svg`, trophyCard(theme, THEMES[theme], model.stats));
   }
   console.log(`${model.total} contributions, ${model.weeks.length} waves, busiest ${model.busiest.date} (${model.busiest.count}), ${model.guests.length} guests`);
   console.log(model.months.map((m) => `${m.label} ${m.count}`).join(', '));
   console.log(model.languages.map((l) => `${l.name} ${(l.share * 100).toFixed(1)}%`).join(', '));
+  console.log(`streak ${model.streak.current.length}, longest ${model.streak.longest.length} (${model.streak.longest.start} to ${model.streak.longest.end}), all time ${model.allTime}`);
+  console.log(JSON.stringify(model.stats));
 }
