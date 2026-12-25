@@ -196,9 +196,39 @@ function senggreng() {
   });
 }
 
+// --------------------------------------------------------------- PageSpeed
+
+// Glass fishing floats, filled to the score. Update these after a new test.
+const PAGESPEED = [['Performance', 100], ['Accessibility', 100], ['Best practices', 100], ['SEO', 100]];
+
+function pagespeed() {
+  const W = 1280;
+  const H = 390;
+  const r = 104;
+  const floats = PAGESPEED.map(([, score], i) => {
+    const x = 175 + i * 310;
+    const level = 2 * r * (1 - score / 100) - r + 16;
+    return `<g transform="translate(${x} 158)"><g class="bob" style="animation-delay:${n(-i * 1.1)}s">` +
+      `<circle r="${r}" fill="#0F1C69"/><g clip-path="url(#glass)"><g class="fill" style="animation-delay:${n(i * 0.25)}s"><g transform="translate(-640 ${n(level)})"><path class="slosh" d="M-80 260${wave(0, 7, 150, i)}L1360 260Z" fill="#00A37A"/></g></g></g>` +
+      `<circle r="${r}" fill="none" stroke="#C9D6FF" stroke-width="7"/><path d="M-66 -46A80 80 0 0 1 -28 -75" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>` +
+      `${text(String(score), { y: 28, size: 58, font: 'display', anchor: 'middle', fill: '#fff' })}</g></g>`;
+  }).join('');
+  return svg({
+    w: W, h: H, round: 14,
+    title: `PageSpeed Insights scores for baguswedanta.com. ${PAGESPEED.map(([l, s]) => `${l}: ${s}`).join(', ')}.`,
+    defs: `<clipPath id="glass"><circle r="${r - 3}"/></clipPath>`,
+    css: '.bob{animation:bob 4.5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(8px) rotate(3deg)}}' +
+      '.fill{animation:fill 2.6s cubic-bezier(.2,.7,.2,1) both}@keyframes fill{from{transform:translateY(220px)}}' +
+      '.slosh{animation:slosh 5s ease-in-out infinite alternate}@keyframes slosh{from{transform:translateX(-40px)}to{transform:translateX(40px)}}',
+    body: `<rect width="${W}" height="${H}" fill="#1A2E9C"/>${floats}<path class="slosh" d="M-80 ${H}${wave(286, 8, 260)}L1360 ${H}Z" fill="#2B47CC" opacity=".55"/>` +
+      PAGESPEED.map(([label], i) => text(label, { x: 175 + i * 310, y: 350, size: 30, font: 'bold', anchor: 'middle', fill: '#fff' })).join(''),
+  });
+}
+
 // ------------------------------------------------------------------- output
 
 save('depth.svg', depth());
+save('pagespeed.svg', pagespeed());
 for (const [name, draw] of Object.entries({ kawal, pgbouncer, raja, doltrip, tini, senggreng })) save(`project-${name}.svg`, draw());
 for (const [name, sail] of Object.entries(SAILS)) {
   save(`sail-${name}.svg`, svg({

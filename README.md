@@ -93,17 +93,45 @@ Full stack means following a request all the way down and bringing something bac
 
 </details>
 
-## The tide
+## The streak
+
+Every ripple is one day of my longest streak.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/streak-dark.svg">
+  <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/streak-light.svg" width="100%" alt="My current streak, my longest streak and all my contributions since joining GitHub, above a sea with one ripple for every day of the longest streak.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/snake-light.svg" width="100%" alt="A snake swimming across my contribution graph and eating every day.">
+</picture>
+
+## The scores
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/rank-dark.svg">
+  <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/rank-light.svg" width="100%" alt="My GitHub rank, with stars, commits, pull requests, issues, repositories contributed to and followers.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/trophies-dark.svg">
+  <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/trophies-light.svg" width="100%" alt="Trophies as flags on a rope: languages, commits, pull requests, stars, followers, repositories and days on GitHub.">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/tide-dark.svg">
   <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/tide-light.svg" width="100%" alt="Contributions per month over the last 12 months, and the languages in my public repositories.">
 </picture>
 
+My portfolio on PageSpeed Insights. Click the floats to run the test yourself.
+
+<a href="https://pagespeed.web.dev/analysis?url=https://baguswedanta.com"><img src="assets/pagespeed.svg" width="100%" alt="PageSpeed Insights scores for baguswedanta.com. Performance: 100, Accessibility: 100, Best practices: 100, SEO: 100."></a>
+
 <details>
 <summary><b>How this page works</b></summary>
 <br>
 
-There are no stat widgets or image services here. [One script](scripts/sea.mjs) reads my contribution calendar and draws the sea, [another](scripts/art.mjs) draws everything else, and [a workflow](.github/workflows/sea.yml) redraws the live parts every six hours and whenever a new boat arrives. Wave height uses a square root scale, so quiet days still show next to busy ones. Lettering is [Boldonse](https://github.com/googlefonts/boldonse) and [National Park](https://github.com/benhoepner/National-Park).
+No stat widgets here, so nothing goes blank when someone else's server is down. [One script](scripts/sea.mjs) reads my GitHub data and draws the sea and the [scores](scripts/score.mjs), [another](scripts/art.mjs) draws everything else, and [a workflow](.github/workflows/sea.yml) redraws the live parts every six hours and whenever a new boat arrives. The snake is [Platane/snk](https://github.com/Platane/snk). Ranks follow the scales of [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) and [github-profile-trophy](https://github.com/ryo-ma/github-profile-trophy), and the commits flag counts the past year with private work included. Wave height uses a square root scale, so quiet days still show next to busy ones. Lettering is [Boldonse](https://github.com/googlefonts/boldonse) and [National Park](https://github.com/benhoepner/National-Park).
 
 </details>
