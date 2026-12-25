@@ -36,11 +36,20 @@ async function graphql(query, variables) {
   return json.data;
 }
 
-async function count(kind, q) {
-  const res = await fetch(`https://api.github.com/search/${kind}?per_page=1&q=${encodeURIComponent(q)}`, { headers: HEADERS });
-  const json = await res.json();
-  if (!res.ok || json.incomplete_results) throw new Error(`GitHub search for "${q}": ${res.status} ${json.message ?? 'incomplete'}`);
-  return json.total_count;
+// The token GitHub gives a workflow only finds pull requests and issues in this
+// repository, so public totals are searched anonymously. That is rate limited
+// per address, hence the retries. If it still fails the run stops and the
+// images already published stay up, rather than showing a wrong number.
+async function count(kind, q, { anonymous = false } = {}) {
+  const { authorization, ...open } = HEADERS;
+  const url = `https://api.github.com/search/${kind}?per_page=1&q=${encodeURIComponent(q)}`;
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { headers: anonymous ? open : HEADERS });
+    const json = await res.json();
+    if (res.ok && !json.incomplete_results) return json.total_count;
+    if (attempt === 4) throw new Error(`GitHub search for "${q}": ${res.status} ${json.message ?? 'incomplete'}`);
+    await new Promise((done) => setTimeout(done, attempt * 10_000));
+  }
 }
 
 async function load() {
@@ -51,8 +60,8 @@ async function load() {
   const [history, commits, prs, issues] = await Promise.all([
     graphql(`query($owner:String!){user(login:$owner){${years.map((y) => `y${y}:contributionsCollection(from:"${y}-01-01T00:00:00Z",to:"${y}-12-31T23:59:59Z"){totalPullRequestReviewContributions contributionCalendar{weeks{contributionDays{date contributionCount}}}}`).join(' ')}}}`, { owner: OWNER }),
     count('commits', `author:${OWNER} is:public`),
-    count('issues', `author:${OWNER} type:pr is:public`),
-    count('issues', `author:${OWNER} type:issue is:public`),
+    count('issues', `author:${OWNER} type:pr is:public`, { anonymous: true }),
+    count('issues', `author:${OWNER} type:issue is:public`, { anonymous: true }),
   ]);
   return { ...data, history: years.map((y) => history.user[`y${y}`]), public: { commits, prs, issues } };
 }
