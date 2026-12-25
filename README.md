@@ -28,12 +28,12 @@ I'm open to work in development, system analysis, or a mix of both.
 
 Every picture shows what the project does. Click one to open it.
 
-<a href="https://github.com/Weedanta/BE-Kawal"><img src="assets/project-kawal.svg" width="415" alt="Kawal: petition backend in Rust. At 10,000 supporters, officials have to answer."></a>
-<a href="https://github.com/Weedanta/PgBouncer-Testing"><img src="assets/project-pgbouncer.svg" width="415" alt="PgBouncer research: my thesis on what connection pooling does to PostgreSQL, from 1 to 1,000 clients."></a>
-<a href="https://baguswedanta.com/#projects"><img src="assets/project-raja.svg" width="415" alt="RAJA Brawijaya: attendance and meals for the 850+ committee members of a campus event."></a>
-<a href="https://doltriplovina.my.id"><img src="assets/project-doltrip.svg" width="415" alt="DolTrip Lovina: booking for sunrise dolphin trips and snorkeling in North Bali."></a>
-<a href="https://tinisalonmedan.com"><img src="assets/project-tini.svg" width="415" alt="Tini Salon: beauty salon and training academy in Medan, open since 2003."></a>
-<a href="https://desa-senggreng.vercel.app"><img src="assets/project-senggreng.svg" width="415" alt="Desa Senggreng: a village portal that maps 4 destinations and 4 local businesses."></a>
+<a href="https://github.com/Weedanta/BE-Kawal"><img src="assets/project-kawal.svg" width="400" alt="Kawal: petition backend in Rust. At 10,000 supporters, officials have to answer."></a>
+<a href="https://github.com/Weedanta/PgBouncer-Testing"><img src="assets/project-pgbouncer.svg" width="400" alt="PgBouncer research: my thesis on what connection pooling does to PostgreSQL, from 1 to 1,000 clients."></a>
+<a href="https://baguswedanta.com/#projects"><img src="assets/project-raja.svg" width="400" alt="RAJA Brawijaya: attendance and meals for the 850+ committee members of a campus event."></a>
+<a href="https://doltriplovina.my.id"><img src="assets/project-doltrip.svg" width="400" alt="DolTrip Lovina: booking for sunrise dolphin trips and snorkeling in North Bali."></a>
+<a href="https://tinisalonmedan.com"><img src="assets/project-tini.svg" width="400" alt="Tini Salon: beauty salon and training academy in Medan, open since 2003."></a>
+<a href="https://desa-senggreng.vercel.app"><img src="assets/project-senggreng.svg" width="400" alt="Desa Senggreng: a village portal that maps 4 destinations and 4 local businesses."></a>
 
 <details>
 <summary><b>12 more projects</b></summary>
