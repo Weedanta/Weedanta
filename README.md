@@ -1,93 +1,109 @@
-<div align="center">
+<a href="https://baguswedanta.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/sea-dark.svg">
+    <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/sea-light.svg" width="100%" alt="Bagus Wedanta, written in large letters rising out of a sea. Each wave is one week of GitHub contributions, and visitors' boats sail on it.">
+  </picture>
+</a>
 
-![Bagus Wedanta](images/github-header-image.png)
+This sea is my last year on GitHub. Each wave is one week, the nearest one is this week, and every swell is a day of contributions. Switch GitHub between light and dark and the sun goes down.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=2500&pause=1500&color=4E71FF&background=00000000&vCenter=true&random=false&width=750&height=50&lines=%F0%9F%91%BA+Hi%2C+Nice+to+See+You;%F0%9F%9A%80+Web+and+Mobile+Developer+Enthusiast;Would+you+like+to+sign+me%3F+%F0%9F%98%AD%F0%9F%98%AD)](https://git.io/typing-svg)
+### Put your boat on it
 
-<p>
-  <a href="https://www.linkedin.com/in/baguswedanta/" target="_blank"><img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=4E71FF&logoColor=white&labelColor=&style=for-the-badge" height="30" alt="linkedin logo" /></a>
-  <a href="https://www.instagram.com/wedanta3/" target="_blank"><img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=4E71FF&logoColor=white&labelColor=&style=for-the-badge" height="30" alt="instagram logo" /></a>
-  <a href="mailto:baguswedanta17@gmail.com" target="_blank"><img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=4E71FF&logoColor=white&labelColor=&style=for-the-badge" height="30" alt="gmail logo" /></a>
-</p>
+Pick a sail, press **Create** on the page that opens, and your username joins the picture above a few minutes later.
 
-</div>
+<a href="https://github.com/Weedanta/Weedanta/issues/new?title=Set%20sail%3A%20magenta&body=Press%20Create%20and%20your%20boat%20joins%20the%20sea.%20Please%20leave%20the%20title%20as%20it%20is."><img src="assets/sail-magenta.svg" width="120" alt="Set sail with a magenta sail"></a>
+<a href="https://github.com/Weedanta/Weedanta/issues/new?title=Set%20sail%3A%20yellow&body=Press%20Create%20and%20your%20boat%20joins%20the%20sea.%20Please%20leave%20the%20title%20as%20it%20is."><img src="assets/sail-yellow.svg" width="120" alt="Set sail with a yellow sail"></a>
+<a href="https://github.com/Weedanta/Weedanta/issues/new?title=Set%20sail%3A%20green&body=Press%20Create%20and%20your%20boat%20joins%20the%20sea.%20Please%20leave%20the%20title%20as%20it%20is."><img src="assets/sail-green.svg" width="120" alt="Set sail with a green sail"></a>
+<a href="https://github.com/Weedanta/Weedanta/issues/new?title=Set%20sail%3A%20blue&body=Press%20Create%20and%20your%20boat%20joins%20the%20sea.%20Please%20leave%20the%20title%20as%20it%20is."><img src="assets/sail-blue.svg" width="120" alt="Set sail with a blue sail"></a>
 
----
+## Hi, I'm Bagus
 
-### 👋 About Me
+I'm from Bali and study Information Technology at Universitas Brawijaya, on a fast track that runs my bachelor's and master's back to back. I build full-stack web and mobile apps. Lately I've been drawn to the part before the code: working out what a system actually needs.
 
-Hi, I'm **Bagus Wedanta** a Full Stack & Mobile Developer building interactive, responsive experiences with **TypeScript**, **Go**, and **Flutter**.
+I'm open to work in development, system analysis, or a mix of both.
 
-- 🔭 Contributing to informative apps, content-driven platforms, and intuitive navigation systems
-- 🎯 Focused on performance, accessibility, and clean, structured code
-- ⚡ Always striving for efficient, modern, and user-friendly software solutions
-- 📫 Reach me at **baguswedanta17@gmail.com**
+**[Portfolio](https://baguswedanta.com)** &nbsp; **[CV](https://baguswedanta.com/baguswedanta.pdf)** &nbsp; **[LinkedIn](https://www.linkedin.com/in/baguswedanta/)** &nbsp; **[Instagram](https://www.instagram.com/wedanta3/)** &nbsp; **[Email](mailto:baguswedanta17@gmail.com)**
 
+## Things I've built
+
+Every picture shows what the project does. Click one to open it.
+
+<a href="https://github.com/Weedanta/BE-Kawal"><img src="assets/project-kawal.svg" width="415" alt="Kawal: petition backend in Rust. At 10,000 supporters, officials have to answer."></a>
+<a href="https://github.com/Weedanta/PgBouncer-Testing"><img src="assets/project-pgbouncer.svg" width="415" alt="PgBouncer research: my thesis on what connection pooling does to PostgreSQL, from 1 to 1,000 clients."></a>
+<a href="https://baguswedanta.com/#projects"><img src="assets/project-raja.svg" width="415" alt="RAJA Brawijaya: attendance and meals for the 850+ committee members of a campus event."></a>
+<a href="https://doltriplovina.my.id"><img src="assets/project-doltrip.svg" width="415" alt="DolTrip Lovina: booking for sunrise dolphin trips and snorkeling in North Bali."></a>
+<a href="https://tinisalonmedan.com"><img src="assets/project-tini.svg" width="415" alt="Tini Salon: beauty salon and training academy in Medan, open since 2003."></a>
+<a href="https://desa-senggreng.vercel.app"><img src="assets/project-senggreng.svg" width="415" alt="Desa Senggreng: a village portal that maps 4 destinations and 4 local businesses."></a>
+
+<details>
+<summary><b>12 more projects</b></summary>
 <br>
 
-<div align="center">
+| Project | What it is | Built with |
+| --- | --- | --- |
+| [Dolphin Lovina Dewata](https://dolphinlovinadewata-aldi.vercel.app/) | Booking for sunrise dolphin trips | Next.js, TypeScript |
+| [Lovina Sky](https://lovinasky.com/) | Villa clusters in North Bali, with site visit booking | Next.js, Supabase |
+| [Kubu Hobbit](https://kubuhobbit.com/) | Hobbit house village in Pedawa, with online tickets | Laravel, React |
+| [Learn2Love](https://learn2-love.vercel.app/) | A place for women to move, reflect and connect | Next.js, Supabase |
+| [Ans Balon](https://ansbalonsingaraja.web.id/) | Balloon bouquets and gifts from a local business | Next.js, Framer Motion |
+| [KBMDSI 2025](https://kbmdsi.ub.ac.id/) | Information hub for a student organization | Laravel, React, MySQL |
+| [UNIKAHIDHA 2024](https://unikahidha.ub.ac.id/) | Hindu spiritual and cultural life at Brawijaya | Laravel, React, MySQL |
+| [EM UB 2024](https://em.ub.ac.id/) | Digital magazine and company profile video page | React, Inertia.js |
+| [IT FEST 2025](https://github.com/syaquiii/IT-FEST-2025/) | Registration for a national tech competition | Next.js, Go |
+| [GameQueue](https://github.com/PressToCode/GameQueue) | Console booking for the campus Game Corner | Kotlin, Java, Firebase |
+| [PoseCashier](https://github.com/PressToCode/pamt-pos-kasir-ktx-app) | Stock, sales and expenses for small stores | Kotlin, Supabase |
+| [Code Camp](https://github.com/Weedanta/Code-Camp) | Bootcamp learning and a CV builder | PHP, Tailwind |
 
-### 📊 GitHub Stats
+</details>
 
-<img src="https://github-stats-extended.vercel.app/api?username=Weedanta&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=00000000&title_color=4E71FF&icon_color=4E71FF&text_color=ffffff&ring_color=4E71FF" width="49%" alt="Bagus's GitHub stats" />
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Weedanta&layout=compact&hide_border=true&bg_color=00000000&title_color=4E71FF&text_color=ffffff&langs_count=8" width="30%" alt="Top languages" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Weedanta&hide_border=true&background=00000000&ring=4E71FF&fire=4E71FF&currStreakLabel=4E71FF&sideNums=ffffff&sideLabels=ffffff&dates=ffffff&currStreakNum=ffffff" width="70%" alt="GitHub streak stats" />
-
-</div>
-
+<details>
+<summary><b>Where I work and teach</b></summary>
 <br>
 
-## 🛠️ My Skills
+| Year | Role |
+| --- | --- |
+| 2026 | IT Consultant, Krisna Agung Property. Designing an HRIS for payroll, performance and promotions |
+| 2026 | Backend Developer, Dunia Prestasi. Learning platform, payments and exams |
+| 2025 | Head of Information Technology Publication, KBMDSI |
+| 2025 | IT staff, RAJA Brawijaya |
+| 2025 | Lab assistant, Algorithms and Data Structures (30+ students) |
+| 2025 | Lab assistant, SQL Programming (50+ students) |
+| 2025 | Lab assistant, Advanced Programming in Java (35+ students) |
+| 2024 | Lab assistant, Basic Programming in Java |
 
-### Programming Languages
+[The full list is on my portfolio.](https://baguswedanta.com/#experience)
 
-<img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" /> <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" /> <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" /> <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" /> <img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" /> <img src="https://img.shields.io/badge/Kotlin-B125EA?style=for-the-badge&logo=kotlin&logoColor=white" /> <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" /> <img src="https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=blue" /> <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" /> <img src="https://img.shields.io/badge/json-5E5C5C?style=for-the-badge&logo=json&logoColor=white" />
+</details>
 
-### Web & Mobile Development
+## The stack, by depth
 
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" /> <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" /> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" /> <img src="https://img.shields.io/badge/Vue%20js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" /> <img src="https://img.shields.io/badge/next%20js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" /> <img src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" /> <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" /> <img src="https://img.shields.io/badge/Material%20UI-007FFF?style=for-the-badge&logo=mui&logoColor=white" /> <img src="https://img.shields.io/badge/Wordpress-21759B?style=for-the-badge&logo=wordpress&logoColor=white" /> <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" /> <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" /> <img src="https://img.shields.io/badge/Node%20js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" /> <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" /> <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" /> <img src="https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=Composer&logoColor=white" /> <img src="https://img.shields.io/badge/Amazon_Web_Services-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white" /> <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+Full stack means following a request all the way down and bringing something back up.
 
-### Databases
+<img src="assets/depth.svg" width="100%" alt="My stack drawn as layers of the sea. What people touch: TypeScript, Next.js, React, Vue, Tailwind, Flutter, Kotlin, React Native. What answers them: Rust, Go, Laravel, Node.js, PHP, Java, Python. What remembers: PostgreSQL, MySQL, Redis, MongoDB, Supabase, SQLite. What holds it all up: Docker, Linux, Git, AWS, Cloudflare, Vercel.">
 
-<img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" /> <img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white" /> <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" /> <img src="https://img.shields.io/badge/Sqlite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" /> <img src="https://img.shields.io/badge/dbeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white" />
-
-### DevOps & Tools
-
-<img src="https://img.shields.io/badge/GIT-E44C30?style=for-the-badge&logo=git&logoColor=white" /> <img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" /> <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" /> <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=Postman&logoColor=white" /> <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=Wireshark&logoColor=white" />
-
-### Operating Systems
-
-<img src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" /> <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" /> <img src="https://img.shields.io/badge/VirtualBox-21416b?style=for-the-badge&logo=VirtualBox&logoColor=white" />
-
+<details>
+<summary><b>Also on board</b></summary>
 <br>
 
-<div align="center">
+**Languages:** C++, Dart, JavaScript, HTML, CSS<br>
+**Web:** Bootstrap, Material UI, WordPress, Inertia.js, Framer Motion<br>
+**Data:** MariaDB, Firebase, DBeaver<br>
+**Tools:** Docker Compose, Postman, Wireshark, VirtualBox, npm, Composer<br>
+**Systems:** Ubuntu, Windows, and I use CachyOS, BTW
 
-### 🏆 Trophies
+</details>
 
-<img src="https://github-trophies.devomb.com/?username=Weedanta&theme=algolia&no-frame=true&column=7&margin-w=8&margin-h=8&title=-Issues,-Reviews&v=1" alt="GitHub trophies" />
+## The tide
 
-### ⚡ PageSpeed Insights
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/tide-dark.svg">
+  <img src="https://raw.githubusercontent.com/Weedanta/Weedanta/tide/tide-light.svg" width="100%" alt="Contributions per month over the last 12 months, and the languages in my public repositories.">
+</picture>
 
-<p align="center">
-  <a href="https://pagespeed.web.dev/analysis?url=https://baguswedanta.com" target="_blank">
-    <img src="images/pagespeed-insights.svg" alt="PageSpeed Insights baguswedanta.com" width="85%" />
-  </a>
-</p>
-
-### 🐍 Contribution Snake
-
-<img src="https://raw.githubusercontent.com/Weedanta/Weedanta/output/snake.svg" alt="Snake animation" />
-
-</div>
-
+<details>
+<summary><b>How this page works</b></summary>
 <br>
 
-<div align="center">
+There are no stat widgets or image services here. [One script](scripts/sea.mjs) reads my contribution calendar and draws the sea, [another](scripts/art.mjs) draws everything else, and [a workflow](.github/workflows/sea.yml) redraws the live parts every six hours and whenever a new boat arrives. Wave height uses a square root scale, so quiet days still show next to busy ones. Lettering is [Boldonse](https://github.com/googlefonts/boldonse) and [National Park](https://github.com/benhoepner/National-Park).
 
-![Luffy](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW81ZG9wdnVnYzZvaDdocGJmOHAwbGYyam9mMWhlc2I2cmpoNDY5MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SJXzadwbexJEAZ9S1B/giphy.gif)
-
-**Thanks for stopping by, let's build something great together! 🚀**
-
-</div>
+</details>
