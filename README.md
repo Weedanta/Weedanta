@@ -31,9 +31,9 @@ Every picture shows what the project does. Click one to open it.
 <a href="https://github.com/Weedanta/BE-Kawal"><img src="assets/project-kawal.svg" width="400" alt="Kawal: petition backend in Rust. At 10,000 supporters, officials have to answer."></a>
 <a href="https://github.com/Weedanta/PgBouncer-Testing"><img src="assets/project-pgbouncer.svg" width="400" alt="PgBouncer research: my thesis on what connection pooling does to PostgreSQL, from 1 to 1,000 clients."></a>
 <a href="https://baguswedanta.com/#projects"><img src="assets/project-raja.svg" width="400" alt="RAJA Brawijaya: attendance and meals for the 850+ committee members of a campus event."></a>
-<a href="https://doltriplovina.my.id"><img src="assets/project-doltrip.svg" width="400" alt="DolTrip Lovina: booking for sunrise dolphin trips and snorkeling in North Bali."></a>
+<a href="https://dolphinlovinadewata.com/en"><img src="assets/project-lovina.svg" width="400" alt="Dolphin Lovina Dewata: guests price their own sunrise dolphin trip, then book it on WhatsApp."></a>
 <a href="https://tinisalonmedan.com"><img src="assets/project-tini.svg" width="400" alt="Tini Salon: beauty salon and training academy in Medan, open since 2003."></a>
-<a href="https://desa-senggreng.vercel.app"><img src="assets/project-senggreng.svg" width="400" alt="Desa Senggreng: a village portal that maps 4 destinations and 4 local businesses."></a>
+<a href="https://kubuhobbit.com/"><img src="assets/project-hobbit.svg" width="400" alt="Kubu Hobbit: a park of hobbit houses in Pedawa, Bali. Visitors buy their tickets online."></a>
 
 <details>
 <summary><b>12 more projects</b></summary>
@@ -41,9 +41,9 @@ Every picture shows what the project does. Click one to open it.
 
 | Project | What it is | Built with |
 | --- | --- | --- |
-| [Dolphin Lovina Dewata](https://dolphinlovinadewata-aldi.vercel.app/) | Booking for sunrise dolphin trips | Next.js, TypeScript |
+| [DolTrip Lovina](https://doltriplovina.my.id/) | Booking for sunrise dolphin trips and snorkeling | React, TypeScript, Vite |
 | [Lovina Sky](https://lovinasky.com/) | Villa clusters in North Bali, with site visit booking | Next.js, Supabase |
-| [Kubu Hobbit](https://kubuhobbit.com/) | Hobbit house village in Pedawa, with online tickets | Laravel, React |
+| [Desa Senggreng](https://desa-senggreng.vercel.app/) | Village portal with destinations and local businesses | Next.js, TypeScript |
 | [Learn2Love](https://learn2-love.vercel.app/) | A place for women to move, reflect and connect | Next.js, Supabase |
 | [Ans Balon](https://ansbalonsingaraja.web.id/) | Balloon bouquets and gifts from a local business | Next.js, Framer Motion |
 | [KBMDSI 2025](https://kbmdsi.ub.ac.id/) | Information hub for a student organization | Laravel, React, MySQL |

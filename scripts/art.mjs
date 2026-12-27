@@ -1,6 +1,6 @@
 // Draws the fixed images in assets/. Run after editing: node scripts/art.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { SAILS, dolphin, jukung, measure, n, paragraph, rng, smooth, svg, text } from './lib.mjs';
+import { SAILS, dolphin, jukung, measure, n, paragraph, smooth, svg, text } from './lib.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -139,18 +139,22 @@ function raja() {
   });
 }
 
-// DolTrip Lovina: the reason people get up before sunrise in North Bali.
-function doltrip() {
+// Dolphin Lovina Dewata: the reason people get up before sunrise in North Bali.
+function lovina() {
   const look = { back: NAVY, belly: '#FFFFFF', eye: '#FFFFFF' };
-  const swell = (y, fill, cls) => `<path class="${cls}" d="M-80 ${CH}${wave(y, 9, 180, y)}L1360 ${CH}Z" fill="${fill}"/>`;
-  const leap = 'M150 330C210 60 400 40 490 330';
+  const swell = (y, fill, cls) => `<path class="${cls}" d="M-80 ${CH + 6}${wave(y, 9, 180, y)}L1360 ${CH + 6}Z" fill="${fill}"/>`;
+  // Two dolphins take turns, so there is always one out of the water.
+  const pod = [[20, 0, 0.78], [150, -2.6, 0.64]].map(([x, begin, k]) =>
+    `<g class="moving"><g transform="scale(${k})">${dolphin(look)}</g><animateMotion path="M${x} 360C${x + 60} 40 ${x + 200} 40 ${x + 260} 360" dur="5.2s" begin="${begin}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.66;1"/></g>`).join('');
   return card({
-    name: 'DolTrip Lovina', bg: '#FFB9C9', ink: '#fff',
-    line: 'Booking for sunrise dolphin trips and snorkeling in North Bali.',
-    css: '.a{animation:sway 5s ease-in-out infinite alternate}.b{animation:sway 6s ease-in-out infinite alternate-reverse}@keyframes sway{from{transform:translateX(-40px)}to{transform:translateX(30px)}}',
-    art: `<circle cx="450" cy="190" r="120" fill="${SAILS.yellow}"/>${swell(200, '#7F9BFF', 'a')}` +
-      `<g class="moving">${dolphin(look)}<animateMotion path="${leap}" dur="6s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.4;1"/></g>` +
-      `<g class="still" transform="translate(310 130)">${dolphin(look)}</g>${swell(236, '#3557E8', 'b')}`,
+    name: 'Dolphin Lovina Dewata', bg: '#FFB9C9', ink: '#fff',
+    line: 'Guests price their own sunrise dolphin trip, then book it on WhatsApp.',
+    css: '.a{animation:sway 5s ease-in-out infinite alternate}.b{animation:sway 6s ease-in-out infinite alternate-reverse}@keyframes sway{from{transform:translateX(-40px)}to{transform:translateX(30px)}}' +
+      '.bob{animation:bob 3.4s ease-in-out infinite alternate}@keyframes bob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}',
+    art: `<circle cx="490" cy="176" r="118" fill="${SAILS.yellow}"/>` +
+      `<path d="M-10 240V150L70 104L128 136L214 74L306 146L352 128L450 190L560 210L650 204V240Z" fill="#F58CA6"/>` +
+      `${swell(200, '#7F9BFF', 'a')}<g transform="translate(500 206)"><g class="bob">${jukung({ hull: NAVY })}</g></g>${pod}` +
+      `<g class="still" transform="translate(190 150) rotate(-14) scale(.78)">${dolphin(look)}</g>${swell(236, '#3557E8', 'b')}`,
   });
 }
 
@@ -170,29 +174,32 @@ function tini() {
   });
 }
 
-// Desa Senggreng: rice terraces, with the 4 destinations and 4 businesses pinned.
-function senggreng() {
-  const rand = rng(4);
-  const phase = [rand() * 6, rand() * 6, rand() * 6];
-  const greens = ['#0B8F6C', '#0FA57D', '#23B98D', '#4ACBA0', '#7DDCB8', '#B5EDD5'];
-  const terraces = greens.map((g, i) => {
-    const pts = [];
-    for (let a = 0; a <= 64; a++) {
-      const t = (a / 64) * Math.PI * 2;
-      const r = 1 + 0.16 * Math.sin(3 * t + phase[0]) + 0.1 * Math.sin(5 * t + phase[1]) + 0.05 * Math.sin(2 * t + phase[2]);
-      const k = 1 - i * 0.155;
-      pts.push(`${n(330 + Math.cos(t) * 390 * k * r)} ${n(130 + Math.sin(t) * 175 * k * r)}`);
-    }
-    return `<path d="M${pts.join('L')}Z" fill="${g}"/>`;
-  }).join('');
-  const pins = [[96, 120, 1], [190, 70, 0], [246, 176, 1], [318, 92, 0], [372, 200, 0], [430, 110, 1], [512, 176, 1], [566, 88, 0]]
-    .map(([x, y, shop], i) => `<g transform="translate(${x} ${y})"><path class="pin" style="animation-delay:${n(i * 0.18)}s" d="M0 0C-6 -16 -17 -22 -17 -36A17 17 0 0 1 17 -36C17 -22 6 -16 0 0Z" fill="${shop ? '#FFC21A' : '#fff'}" stroke="${NAVY}" stroke-width="3"/></g>`).join('');
+// Kubu Hobbit: a ticket bought online opens the round yellow door.
+function hobbit() {
+  const wood = '#7A3E22';
+  const dark = '#4A2412';
+  const pane = (x) => `<circle cx="${x}" cy="186" r="28" fill="#FFE9A8" stroke="${dark}" stroke-width="7"/><path d="M${x} 158V214M${x - 28} 186H${x + 28}" stroke="${dark}" stroke-width="4"/>`;
+  const planks = [112, 136, 160, 184, 208, 232].map((y) => `M120 ${y}H520`).join('');
+  const tuft = (x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-26 6C-24 -8 -18 -16 -14 -18C-12 -10 -10 -4 -8 0C-6 -14 -2 -24 2 -28C4 -16 6 -8 8 0C12 -10 18 -16 24 -16C20 -8 20 0 22 6Z" fill="#067055"/>`;
+  const smoke = [0, 1, 2].map((i) => `<circle class="smoke" style="animation-delay:${-i * 1.6}s" cx="424" cy="40" r="9"/>`).join('');
   return card({
-    name: 'Desa Senggreng', bg: '#067055', ink: '#fff',
-    line: 'A village portal that maps 4 destinations and 4 local businesses.',
-    css: '.pin{animation:pin 7s cubic-bezier(.3,1.4,.5,1) infinite both}@keyframes pin{0%{transform:translateY(-240px)}9%,96%{transform:none}100%{transform:translateY(-240px)}}',
-    defs: '<clipPath id="land"><rect width="640" height="262"/></clipPath>',
-    art: `<g clip-path="url(#land)">${terraces}${pins}</g>`,
+    name: 'Kubu Hobbit', bg: '#067055', ink: '#fff',
+    line: 'A park of hobbit houses in Pedawa, Bali. Visitors buy their tickets online.',
+    defs: '<clipPath id="land"><rect width="640" height="262"/></clipPath><clipPath id="way"><circle cx="320" cy="192" r="60"/></clipPath><clipPath id="front"><path d="M138 262C138 128 226 92 320 92S502 128 502 262Z"/></clipPath>',
+    css: '.door{transform-origin:260px 192px;animation:door 8s ease-in-out infinite}@keyframes door{0%,34%{transform:none}46%,84%{transform:scaleX(.16)}96%,100%{transform:none}}' +
+      '.ticket{animation:ticket 8s ease-in infinite}@keyframes ticket{0%{transform:translate(110px,-60px);opacity:0}8%,16%{transform:none;opacity:1}33%{transform:translate(-212px,102px) scale(.35);opacity:1}36%,100%{transform:translate(-212px,102px) scale(.35);opacity:0}}' +
+      '.smoke{animation:smoke 4.8s linear infinite}@keyframes smoke{0%{transform:none;opacity:0}15%{opacity:.9}100%{transform:translate(26px,-52px);opacity:0}}',
+    art: '<g clip-path="url(#land)"><rect width="640" height="262" fill="#C9D6FF"/>' +
+      '<path d="M-10 262V150C70 90 150 96 230 150S420 90 520 120S620 150 650 130V262Z" fill="#7DDCB8"/>' +
+      `<g fill="#fff">${smoke}</g><path d="M410 46H438V110H410Z" fill="${dark}"/>` +
+      '<path d="M60 262C92 108 200 58 320 58S548 108 580 262Z" fill="#0FA57D"/>' +
+      `<g clip-path="url(#front)"><rect x="130" y="80" width="380" height="190" fill="${wood}"/><path d="${planks}" stroke="${dark}" stroke-width="3" opacity=".6"/></g>` +
+      `${pane(204)}${pane(436)}` +
+      '<circle cx="320" cy="192" r="60" fill="#FFF3C9"/>' +
+      `<g clip-path="url(#way)"><g class="door"><circle cx="320" cy="192" r="60" fill="${SAILS.yellow}"/><path d="M290 140V244M320 132V252M350 140V244" stroke="#E39C00" stroke-width="4"/><circle cx="364" cy="192" r="6" fill="${dark}"/></g></g>` +
+      `<circle cx="320" cy="192" r="62" fill="none" stroke="${dark}" stroke-width="10"/>` +
+      `${tuft(36, 262, 1.5)}${tuft(120, 264, 1.2)}${tuft(196, 266, 1.1)}${tuft(446, 266, 1.1)}${tuft(526, 264, 1.3)}${tuft(608, 262, 1.6)}</g><path d="M0 260H640V266H0Z" fill="#067055"/>` +
+      `<g transform="translate(540 78)"><g class="ticket"><g transform="rotate(-10)"><path d="M-52 -27H52V-9A9 9 0 0 0 52 9V27H-52V9A9 9 0 0 0 -52 -9Z" fill="#fff" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round"/><path d="M22 -24V24" stroke="${NAVY}" stroke-width="3" stroke-dasharray="5 5"/><path d="M-38 -9H8M-38 7H-8" stroke="#C4145F" stroke-width="6" stroke-linecap="round"/></g></g></g>`,
   });
 }
 
@@ -229,7 +236,7 @@ function pagespeed() {
 
 save('depth.svg', depth());
 save('pagespeed.svg', pagespeed());
-for (const [name, draw] of Object.entries({ kawal, pgbouncer, raja, doltrip, tini, senggreng })) save(`project-${name}.svg`, draw());
+for (const [name, draw] of Object.entries({ kawal, pgbouncer, raja, lovina, tini, hobbit })) save(`project-${name}.svg`, draw());
 for (const [name, sail] of Object.entries(SAILS)) {
   save(`sail-${name}.svg`, svg({
     w: 200, h: 170, round: 12, title: `Set sail with a ${name} sail`,
